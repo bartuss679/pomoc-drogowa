@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <title>Panel Pracownika — Pomoc Drogowa w Olsztynie</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* -- dopasowany styl panelu -- (kolory spójne z resztą serwisu) */
+    :root{
+      --bg:#121316;
+      --card:#1f2225;
+      --muted:#94a0a8;
+      --text:#e7eef6;
+      --accent:#1e90ff;
+      --danger:#c0392b;
+      --ok:#2e8b57;
+      --line:#2a3134;
+    }
+    body{ background:var(--bg); color:var(--text); font-family:Inter, Arial, sans-serif; margin:0; padding:0; }
+    nav.site { background:#17191b; display:flex; gap:12px; justify-content:center; padding:14px; border-bottom:1px solid var(--line); }
+    nav.site a { color:#cfd8de; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; }
+    nav.site a.active, nav.site a:hover { background:#232629; color:#fff; }
+
+    .wrap{ max-width:1100px; margin:24px auto; padding:0 16px; }
+
+    /* CARD base */
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:0 6px 20px rgba(0,0,0,0.45); }
+
+    /* LOGIN */
+    #login-view { max-width:480px; margin:64px auto; }
+    .brand { font-size:20px; font-weight:800; color:var(--text); margin-bottom:6px; }
+    .muted { color:var(--muted); font-size:13px; }
+
+    .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
+    .field label{ color:var(--muted); font-weight:700; font-size:13px; }
+    .field input, .field select, .field textarea{
+      background:#0f1314; color:var(--text); border:1px solid var(--line); padding:10px 12px; border-radius:8px;
+    }
+
+    .btn { border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; }
+    .btn.primary{ background:linear-gradient(180deg,var(--accent),#1266d6); color:white; }
+    .btn.ghost{ background:transparent; border:1px dashed var(--line); color:var(--muted); }
+
+    /* APP header */
+    .panel-head { display:flex; gap:12px; align-items:center; background:transparent; margin-bottom:12px; }
+    .role-pill{ background:#101416; padding:8px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-weight:700; }
+    .logout-btn{ margin-left:auto; background:linear-gradient(180deg,var(--danger),#962d28); color:white; border:none; padding:10px 14px; border-radius:10px; font-weight:800; cursor:pointer; }
+
+    /* subnav */
+    .subnav{ display:flex; gap:8px; margin:16px 0 20px; flex-wrap:wrap; }
+    .tabbtn{ background:var(--card); border:1px solid var(--line); padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:700; color:var(--text); }
+    .tabbtn.active{ box-shadow:0 0 0 3px rgba(30,144,255,0.08); border-color:var(--accent); }
+
+    .badge{ display:inline-block; padding:3px 8px; border-radius:999px; font-weight:700; font-size:12px; background:var(--line); color:#fff; margin-left:8px; }
+
+    /* grid */
+    .card-grid{ display:grid; grid-template-columns: 1fr; gap:16px; }
+    @media(min-width:960px){ .card-grid{ grid-template-columns: 1fr 380px; } }
+
+    .notice{ background:#0e1720; border-left:4px solid var(--accent); padding:10px 12px; border-radius:8px; color:#cfe6ff; }
+
+    /* podanie card */
+    .podanie{ background:#0f1416; border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px; }
+    .podanie h4{ margin:0 0 8px 0; font-size:16px; }
+    .meta{ font-size:12px; color:var(--muted); }
+
+    table{ width:100%; border-collapse:collapse; margin-top:12px; }
+    th,td{ border:1px solid var(--line); padding:8px; text-align:left; font-size:14px; }
+    th{ background:#121619; font-weight:800; color:var(--muted); }
+
+    textarea[readonly]{ background:#0f1416; color:var(--text); border:1px solid var(--line); padding:10px; border-radius:8px; }
+
+    .hidden{ display:none !important; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Główna nawigacja serwisu -->
+  <nav class="site">
+ <a href="index.html">Strona Główna</a>
+  <a href="onas.html">O nas</a>
+  <a href="cennik.html">Cennik</a>
+  <a href="podanie.html">Podanie</a>
+  <a href="regulamin.html">Regulamin</a>
+  <a href="opinie.html" class="active">Wystaw Opinie</a>
+  <a href="zarzad.html">Zarząd</a>
+  <a href="panel.html" class="active">Panel Pracownika</a>
+  </nav>
+
+  <div class="wrap">
+
+    <!-- LOGIN VIEW (classic login+password) -->
+    <div id="login-view" class="card">
+      <div class="brand">🔐 Panel Pracownika</div>
+      <h2>Zaloguj się</h2>
+      <p class="muted">Podaj login i hasło uprawnionego konta.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Login</label>
+          <input id="loginUsername" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Hasło</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <button class="btn primary" type="submit">Zaloguj</button>
+          <button id="logoutClearBtn" class="btn ghost" type="button" onclick="localStorage.removeItem('panel_demo')">Wyczyść sesję (tylko dev)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- APP VIEW (po zalogowaniu) -->
+    <div id="app-view" class="hidden">
+
+      <div class="card panel-head">
+        <div>
+          <div class="brand">🛠️ Panel Pracownika</div>
+          <div class="muted">Zarządzanie frakcją — dostęp zależny od roli</div>
+        </div>
+        <div style="margin-left:auto; display:flex; gap:12px; align-items:center;">
+          <div id="userName" style="font-weight:800;"></div>
+          <div id="userRolePill" class="role-pill">Rola</div>
+          <button id="logoutBtn" class="logout-btn">Wyloguj</button>
+        </div>
+      </div>
+
+      <div class="subnav">
+        <button class="tabbtn active" data-tab="podania">Podania <span id="badgePodania" class="badge">0</span></button>
+        <button class="tabbtn" data-tab="finanse">Finanse</button>
+        <button class="tabbtn" data-tab="logi">Logi</button>
+        <button class="tabbtn" data-tab="narzedzia">Narzędzia</button>
+      </div>
+
+      <!-- PODANIA -->
+      <section id="tab-podania" class="tab card active">
+        <div class="card-grid">
+          <div>
+            <h3>Lista podań</h3>
+            <p class="muted">Wyświetlamy tylko rzeczywiste podania przesłane z podanie.html.</p>
+            <div id="podaniaList"></div>
+          </div>
+
+          <aside>
+            <h4>Podsumowanie</h4>
+            <div class="notice">Niesprawdzone podania: <b><span id="countUnreviewed">0</span></b></div>
+            <div style="height:12px"></div>
+            <button id="btnClearPodania" class="btn" style="background:linear-gradient(180deg,var(--danger),#962d28); color:white;">Wyczyść wszystkie podania</button>
+            <p class="muted">Dostęp: <b>Prezes</b>.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FINANSE -->
+      <section id="tab-finanse" class="tab card">
+        <h3>Finanse</h3>
+        <div class="card-grid">
+          <div>
+            <div class="notice">Stan konta: <b>$<span id="finanseTotal">0</span></b></div>
+            <form id="finanseForm" style="margin-top:12px;">
+              <div class="field">
+                <label>Rodzaj</label>
+                <select id="finanseRodzaj"><option value="in">Przychód</option><option value="out">Wydatek</option></select>
+              </div>
+              <div class="field">
+                <label>Kwota ($)</label>
+                <input id="finanseKwota" type="number" min="1" />
+              </div>
+              <div class="field">
+                <label>Opis</label>
+                <input id="finanseOpis" type="text" placeholder="np. Holowanie #456" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn primary" type="submit">Dodaj wpis</button>
+                <button id="btnResetFinanse" class="btn" type="button" style="background:linear-gradient(180deg,var(--danger),#962d28); color:white;">Resetuj finanse</button>
+              </div>
+            </form>
+            <p class="muted">Dodawanie: <b>Menager</b> i <b>Prezes</b>. Reset: <b>Prezes</b>.</p>
+          </div>
+
+          <div>
+            <h4>Historia finansów</h4>
+            <table>
+              <thead><tr><th>Data</th><th>Kto</th><th>Typ</th><th>Kwota</th><th>Opis</th></tr></thead>
+              <tbody id="finanseTableBody"><tr><td colspan="5" class="muted">Brak wpisów</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGI -->
+      <section id="tab-logi" class="tab card">
+        <h3>Logi panelu</h3>
+        <div id="logDenied" class="notice" style="display:none;">Brak dostępu do logów. Wymagana rola: <b>Prezes</b>.</div>
+        <textarea id="logArea" rows="14" style="width:100%; margin-top:10px;" readonly></textarea>
+        <div style="height:10px"></div>
+        <button id="btnClearLogs" class="btn" style="background:linear-gradient(180deg,var(--danger),#962d28); color:white;">Wyczyść logi</button>
+      </section>
+
+      <!-- NARZĘDZIA -->
+      <section id="tab-narzedzia" class="tab card">
+        <h3>Narzędzia</h3>
+        <div class="notice">Reset opinii klientów (ustawia <code>happy</code> i <code>unhappy</code> na 0). Dostęp: <b>Menager</b> i <b>Prezes</b>.</div>
+        <div style="height:12px"></div>
+        <button id="btnResetOpinie" class="btn" style="background:linear-gradient(180deg,var(--danger),#962d28); color:white;">Zresetuj opinie</button>
+      </section>
+
+    </div> <!-- /app-view -->
+
+  </div> <!-- /wrap -->
+
+<script>
+/* ================== KONFIG ================== */
+const LS = {
+  ACCOUNTS:'panel_accounts',
+  SESSION:'panel_session',
+  LOG:'panel_log',
+  PODANIA:'podania',
+  FIN_TOTAL:'finanse_total',
+  FIN_HIST:'finanse_hist',
+  HAPPY:'happy',
+  UNHAPPY:'unhappy'
+};
+
+const DEFAULT_ACCOUNTS = [
+  { username:'prezes',  password:'prezes123',  role:'Prezes' },
+  { username:'menager', password:'menager123', role:'Menager' },
+  { username:'szef',    password:'szef123',    role:'Szef' }
+];
+
+const PERM = {
+  viewLogs:   ['Prezes'],
+  clearLogs:  ['Prezes'],
+  addFinance: ['Prezes','Menager'],
+  resetFinance:['Prezes'],
+  markPodanie:['Prezes','Menager','Szef'],
+  clearPodania:['Prezes'],
+  resetOpinie:['Prezes','Menager']
+};
+
+function hasPerm(role, action){ return (PERM[action]||[]).includes(role); }
+function nowStr(){ return new Date().toLocaleString(); }
+function appendLog(text){
+  const s = getSession(); const who = s ? `${s.username} (${s.role})` : 'SYSTEM';
+  const entry = `[${nowStr()}] ${who}: ${text}\n`;
+  const cur = localStorage.getItem(LS.LOG) || '';
+  localStorage.setItem(LS.LOG, cur + entry);
+}
+
+/* seed kont (przechowywane w LS, ale NIGDY nie wyświetlane) */
+(function seedAccounts(){ if(!localStorage.getItem(LS.ACCOUNTS)) localStorage.setItem(LS.ACCOUNTS, JSON.stringify(DEFAULT_ACCOUNTS)); })();
+
+/* session helpers */
+function getSession(){ try{ return JSON.parse(localStorage.getItem(LS.SESSION)||'null'); }catch{ return null; } }
+function setSession(obj){ localStorage.setItem(LS.SESSION, JSON.stringify(obj)); }
+function clearSession(){ localStorage.removeItem(LS.SESSION); }
+
+/* ========== UI refs ========== */
+const loginView = document.getElementById('login-view');
+const loginForm = document.getElementById('loginForm');
+const inputUser = document.getElementById('loginUsername');
+const inputPass = document.getElementById('loginPassword');
+
+const appView = document.getElementById('app-view');
+const userNameEl = document.getElementById('userName');
+const userRolePill = document.getElementById('userRolePill');
+const logoutBtn = document.getElementById('logoutBtn');
+
+const tabBtns = document.querySelectorAll('.tabbtn');
+const tabMap = {
+  podania: document.getElementById('tab-podania'),
+  finanse: document.getElementById('tab-finanse'),
+  logi:    document.getElementById('tab-logi'),
+  narzedzia: document.getElementById('tab-narzedzia')
+};
+
+const badgePodania = document.getElementById('badgePodania');
+const podaniaList = document.getElementById('podaniaList');
+const countUnreviewed = document.getElementById('countUnreviewed');
+const btnClearPodania = document.getElementById('btnClearPodania');
+
+const finanseTotalEl = document.getElementById('finanseTotal');
+const finanseForm = document.getElementById('finanseForm');
+const finRodzaj = document.getElementById('finanseRodzaj');
+const finKwota = document.getElementById('finanseKwota');
+const finOpis = document.getElementById('finanseOpis');
+const finanseTableBody = document.getElementById('finanseTableBody');
+const btnResetFinanse = document.getElementById('btnResetFinanse');
+
+const logArea = document.getElementById('logArea');
+const logDenied = document.getElementById('logDenied');
+const btnClearLogs = document.getElementById('btnClearLogs');
+
+const btnResetOpinie = document.getElementById('btnResetOpinie');
+
+/* ========== LOGOWANIE ========== */
+loginForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const u = inputUser.value.trim();
+  const p = inputPass.value;
+  if(!u || !p){ alert('Wypełnij login i hasło'); return; }
+  let accounts = [];
+  try{ accounts = JSON.parse(localStorage.getItem(LS.ACCOUNTS)||'[]'); }catch{}
+  const found = accounts.find(a => a.username === u && a.password === p);
+  if(!found){ alert('Błędny login lub hasło'); return; }
+  const session = { username: found.username, role: found.role, loginAt: Date.now() };
+  setSession(session);
+  appendLog('LOGIN');
+  showApp();
+});
+
+/* Boot - utrzymanie sesji */
+(function boot(){
+  const s = getSession();
+  if(s){ showApp(); } else { showLogin(); }
+})();
+
+function showLogin(){
+  appView.classList.add('hidden');
+  loginView.classList.remove('hidden');
+}
+
+function showApp(){
+  const s = getSession();
+  if(!s){ showLogin(); return; }
+  loginView.classList.add('hidden');
+  appView.classList.remove('hidden');
+  userNameEl.textContent = s.username;
+  userRolePill.textContent = s.role;
+  activateTab('podania');
+  renderPodania();
+  renderFinanse();
+  renderLogsIfAllowed();
+}
+
+/* Wyloguj */
+logoutBtn.addEventListener('click', ()=>{
+  appendLog('LOGOUT');
+  clearSession();
+  showLogin();
+});
+
+/* ========== Zakładki ========== */
+tabBtns.forEach(b=>{
+  b.addEventListener('click', ()=>{
+    tabBtns.forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    activateTab(b.dataset.tab);
+  });
+});
+
+function activateTab(key){
+  Object.values(tabMap).forEach(el=>el.classList.remove('active'));
+  const el = tabMap[key];
+  if(!el) return;
+  const s = getSession();
+  if(key==='logi' && !hasPerm(s.role,'viewLogs')){
+    el.classList.add('active');
+    logDenied.style.display = 'block';
+    logArea.value = '';
+    return;
+  }
+  el.classList.add('active');
+  if(key==='logi') { logDenied.style.display = 'none'; renderLogsIfAllowed(); }
+}
+
+/* ========== Podania ========== */
+function readPodania(){ try{ return JSON.parse(localStorage.getItem(LS.PODANIA)||'[]'); }catch{return[];} }
+function writePodania(a){ localStorage.setItem(LS.PODANIA, JSON.stringify(a)); }
+
+function renderPodania(){
+  const arr = readPodania();
+  podaniaList.innerHTML = '';
+  let unrev = 0;
+  if(arr.length===0){
+    podaniaList.innerHTML = `<div class="notice">Brak podań do wyświetlenia.</div>`;
+  } else {
+    arr.forEach((p, idx)=>{
+      const card = document.createElement('div');
+      card.className = 'podanie';
+      const checked = !!p.checked;
+      if(!checked) unrev++;
+      let html = `<h4>Podanie #${idx+1} ${checked ? '<span style="color:var(--ok)">[SPRAWDZONE]</span>' : '<span style="color:var(--danger)">[NOWE]</span>'}</h4>`;
+      html += `<div class="meta">Dodano: ${p._ts ? new Date(p._ts).toLocaleString() : '—'}</div><div style="height:8px"></div>`;
+      Object.keys(p).forEach(k=>{
+        if(k==='checked' || k==='_ts') return;
+        html += `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(String(p[k]))}</div>`;
+      });
+      card.innerHTML = html;
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.textContent = checked ? 'Oznacz jako nie-sprawdzone' : 'Oznacz jako sprawdzone';
+      btn.addEventListener('click', ()=>{
+        const s = getSession();
+        if(!hasPerm(s.role,'markPodanie')){ alert('Brak uprawnień do zmiany statusu podania.'); return; }
+        const data = readPodania();
+        if(!data[idx]) return;
+        data[idx].checked = !data[idx].checked;
+        writePodania(data);
+        appendLog(`PODANIE #${idx+1}: status -> ${data[idx].checked ? 'sprawdzone' : 'nie-sprawdzone'}`);
+        renderPodania();
+      });
+      card.appendChild(btn);
+      podaniaList.appendChild(card);
+    });
+  }
+  countUnreviewed.textContent = unrev;
+  badgePodania.textContent = unrev;
+  badgePodania.className = 'badge ' + (unrev>0 ? 'warn' : '');
+}
+
+/* Clear podania */
+btnClearPodania.addEventListener('click', ()=>{
+  const s = getSession();
+  if(!hasPerm(s.role,'clearPodania')){ alert('Brak uprawnień. Wymagana rola: Prezes.'); return; }
+  if(!confirm('Usunąć WSZYSTKIE podania?')) return;
+  writePodania([]);
+  appendLog('PODANIA: wyczyszczono wszystkie');
+  renderPodania();
+});
+
+/* ========== Finanse ========== */
+function readFinTotal(){ return parseInt(localStorage.getItem(LS.FIN_TOTAL)||'0',10); }
+function writeFinTotal(v){ localStorage.setItem(LS.FIN_TOTAL, String(v)); }
+function readFinHist(){ try{ return JSON.parse(localStorage.getItem(LS.FIN_HIST)||'[]'); }catch{ return []; } }
+function writeFinHist(a){ localStorage.setItem(LS.FIN_HIST, JSON.stringify(a)); }
+
+function renderFinanse(){
+  const total = readFinTotal();
+  finanseTotalEl.textContent = total;
+  const hist = readFinHist();
+  finanseTableBody.innerHTML = '';
+  if(hist.length===0){
+    finanseTableBody.innerHTML = `<tr><td colspan="5" class="muted">Brak wpisów</td></tr>`;
+  } else {
+    hist.slice().reverse().forEach(row=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${new Date(row.ts).toLocaleString()}</td><td>${escapeHtml(row.user)}</td><td>${row.type==='in'?'Przychód':'Wydatek'}</td><td>${row.type==='in'?'+':'-'}$${row.amount}</td><td>${escapeHtml(row.desc||'')}</td>`;
+      finanseTableBody.appendChild(tr);
+    });
+  }
+}
+
+finanseForm.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const s = getSession();
+  if(!hasPerm(s.role,'addFinance')){ alert('Brak uprawnień. Dodawać mogą tylko Menager i Prezes.'); return; }
+  const type = finRodzaj.value;
+  const amount = parseInt(finKwota.value,10);
+  const desc = finOpis.value.trim();
+  if(!amount || amount<=0){ alert('Podaj poprawną kwotę (>0).'); return; }
+  let total = readFinTotal();
+  total += (type==='in'?amount:-amount);
+  writeFinTotal(total);
+  const hist = readFinHist();
+  hist.push({ ts: Date.now(), user:`${s.username} (${s.role})`, type, amount, desc });
+  writeFinHist(hist);
+  appendLog(`FINANSE: ${type==='in'?'przychód':'wydatek'} $${amount} — ${desc || '(brak opisu)'}`);
+  finKwota.value=''; finOpis.value='';
+  renderFinanse();
+});
+
+btnResetFinanse.addEventListener('click', ()=>{
+  const s = getSession();
+  if(!hasPerm(s.role,'resetFinance')){ alert('Brak uprawnień. Wymagana rola: Prezes.'); return; }
+  if(!confirm('Zresetować finanse i wyczyścić historię?')) return;
+  writeFinTotal(0); writeFinHist([]);
+  appendLog('FINANSE: reset stanu i historii');
+  renderFinanse();
+});
+
+/* ========== Logi ========== */
+function renderLogsIfAllowed(){
+  const s = getSession();
+  if(!hasPerm(s.role,'viewLogs')){ logDenied.style.display='block'; logArea.value=''; return; }
+  logDenied.style.display='none';
+  logArea.value = localStorage.getItem(LS.LOG) || '';
+}
+
+btnClearLogs.addEventListener('click', ()=>{
+  const s = getSession();
+  if(!hasPerm(s.role,'clearLogs')){ alert('Brak uprawnień. Wymagana rola: Prezes.'); return; }
+  if(!confirm('Wyczyścić logi?')) return;
+  localStorage.setItem(LS.LOG,'');
+  appendLog('LOGI: wyczyszczono logi (Prezes)');
+  renderLogsIfAllowed();
+});
+
+/* ========== Narzędzia: reset opinii ========= */
+btnResetOpinie.addEventListener('click', ()=>{
+  const s = getSession();
+  if(!hasPerm(s.role,'resetOpinie')){ alert('Brak uprawnień (Menager/Prezes).'); return; }
+  if(!confirm('Zresetować liczniki opinii (happy/unhappy) do 0?')) return;
+  localStorage.setItem(LS.HAPPY,'0'); localStorage.setItem(LS.UNHAPPY,'0');
+  appendLog('OPINIE: zresetowano liczniki');
+  alert('Opinie zresetowane. Strona główna zaktualizuje liczniki automatycznie.');
+});
+
+/* ========== Storage sync ========== */
+window.addEventListener('storage',(e)=>{
+  if(e.key === LS.PODANIA) renderPodania();
+  if(e.key === LS.FIN_TOTAL || e.key === LS.FIN_HIST) renderFinanse();
+  if(e.key === LS.LOG) renderLogsIfAllowed();
+});
+
+/* ========== Utils ========== */
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ========== Ensure LS keys ========== */
+(function ensureLS(){
+  if(localStorage.getItem(LS.FIN_TOTAL) === null) localStorage.setItem(LS.FIN_TOTAL,'0');
+  if(localStorage.getItem(LS.FIN_HIST) === null) localStorage.setItem(LS.FIN_HIST,'[]');
+  if(localStorage.getItem(LS.HAPPY) === null) localStorage.setItem(LS.HAPPY,'0');
+  if(localStorage.getItem(LS.UNHAPPY) === null) localStorage.setItem(LS.UNHAPPY,'0');
+})();
+
+/* ========== End of script ========== */
+</script>
+
+</body>
+</html>

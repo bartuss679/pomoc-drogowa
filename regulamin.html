@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Regulamin - Pomoc Drogowa w Olsztynie</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --card-bg: #2a2a2a;
+      --card-border: #333;
+      --accent: #1e90ff;
+      --muted: #bfc9cf;
+      --text: #e6eef6;
+    }
+
+    body {
+      background-color: #1f1f1f;
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    nav {
+      background-color: #2a2a2a;
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #cccccc;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav a:hover, nav a.active {
+      background-color: #3a3a3a;
+      color: white;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    .card p, .card li {
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    footer.site-foot {
+      text-align:center;
+      color:#8f9aa3;
+      font-size:14px;
+      padding:28px 10px;
+    }
+
+    @media (max-width:700px){
+      section { padding: 10px; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+ <a href="index.html">Strona Główna</a>
+  <a href="onas.html">O nas</a>
+  <a href="cennik.html">Cennik</a>
+  <a href="podanie.html" class="active">Podanie</a>
+  <a href="regulamin.html" class="active">Regulamin</a>
+  <a href="opinie.html">Wystaw Opinie</a>
+  <a href="zarzad.html">Zarząd</a>
+  <a href="panel.html">Panel Pracownika</a>
+  </nav>
+
+  <section>
+    <h1>Regulamin Frakcji Pomoc Drogowa</h1>
+
+    <div class="card">
+      <h2>§1. Postanowienia ogólne</h2>
+      <p>1.1. Złożenie podania o pracę oraz przyjęcie do firmy jest równoznaczne z akceptacją niniejszego regulaminu.</p>
+      <p>1.2. Każdy pracownik zobowiązany jest do znajomości i przestrzegania zasad w nim zawartych.</p>
+      <p>1.3. Nieznajomość regulaminu nie zwalnia z odpowiedzialności za jego naruszenie.</p>
+    </div>
+
+    <div class="card">
+      <h2>§2. Zasady etyki i zachowania</h2>
+      <p>2.1. Pracownik ma bezwzględny zakaz przynależności do organizacji o charakterze przestępczym lub terrorystycznym. W przypadku wykrycia takiego powiązania – niezależnie od rangi – skutkuje to natychmiastowym zwolnieniem dyscyplinarnym.</p>
+      <p>2.2. Pracownik nie może posiadać ani używać broni palnej podczas pełnienia obowiązków służbowych, chyba że zostanie wyraźnie zatwierdzone przez zarząd.</p>
+      <p>2.3. Wykonywanie usług dla znajomych, rodziny lub innych osób poza strukturą firmy bez pobrania opłaty zgodnie z obowiązującym cennikiem jest surowo zabronione.</p>
+      <p>2.4. Każdy pracownik zobowiązany jest do podporządkowania się osobie wyższej rangą, jeśli znajduje się ona w służbie w danym momencie.</p>
+      <p>2.5. Zachowanie niekulturalne, toksyczne, wulgarne lub celowo prowokujące wobec innych pracowników lub klientów jest podstawą do upomnienia lub zwolnienia dyscyplinarnego.</p>
+    </div>
+
+    <div class="card">
+      <h2>§3. Obowiązki służbowe</h2>
+      <p>3.1. Obowiązkiem każdego pracownika jest stawienie się na służbę w pełnym umundurowaniu oraz z użyciem pojazdu przypisanego do jego rangi.</p>
+      <p>3.2. Wszelkie nieobecności dłuższe niż 14 dni muszą zostać wcześniej zgłoszone kadrze bądź zarządowi – brak zgłoszenia skutkuje degradacją lub usunięciem z firmy.</p>
+      <p>3.3. Nadużywanie sygnałów świetlnych i dźwiękowych pojazdów firmowych w sytuacjach nieuzasadnionych będzie traktowane jako nadużycie uprawnień.</p>
+      <p>3.4. Pracownik ma obowiązek zachować poufność wszelkich informacji firmowych – zarówno wewnętrznych decyzji, jak i danych klientów czy procedur operacyjnych.</p>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    Wszystkie prawa zastrzeżone © 2025 Pomoc Drogowa w Olsztynie
+  </footer>
+
+</body>
+</html>

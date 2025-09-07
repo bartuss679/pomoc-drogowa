@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Regulamin - Pomoc Drogowa w Olsztynie</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background:#1f1f1f; color:#ccc; font-family: Arial, sans-serif; margin:0;}
+    nav { background:#2a2a2a; display:flex; justify-content:center; padding:15px; gap:20px;}
+    nav a { color:#ccc; text-decoration:none; padding:5px 10px; border-radius:5px;}
+    nav a:hover, nav a.active { background:#3a3a3a; color:white;}
+    section { max-width:900px; margin:40px auto; padding:20px; background:#2a2a2a; border-radius:10px; }
+    h1,h2,h3 { color:white; margin-bottom:10px; }
+    p, li { color:#ccc; line-height:1.5em; }
+    hr { border:0; border-top:1px solid #444; margin:20px 0; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">Strona Główna</a>
+  <a href="onas.html">O nas</a>
+  <a href="cennik.html">Cennik</a>
+  <a href="podanie.html">Podanie</a>
+  <a href="opinie.html">Wystaw Opinie</a>
+  <a href="panel.html">Panel Pracownika</a>
+  <a href="regulamin.html" class="active">Regulamin</a>
+</nav>
+
+<section>
+  <h1>Regulamin - Pomoc Drogowa w Olsztynie</h1>
+
+  <h2>§1. Postanowienia ogólne</h2>
+  <ul>
+    <li>1.1. Złożenie podania o pracę oraz przyjęcie do firmy jest równoznaczne z akceptacją niniejszego regulaminu.</li>
+    <li>1.2. Każdy pracownik zobowiązany jest do znajomości i przestrzegania zasad w nim zawartych.</li>
+    <li>1.3. Nieznajomość regulaminu nie zwalnia z odpowiedzialności za jego naruszenie.</li>
+  </ul>
+  <hr>
+
+  <h2>§2. Zasady etyki i zachowania</h2>
+  <ul>
+    <li>2.1. Pracownik ma bezwzględny zakaz przynależności do organizacji o charakterze przestępczym lub terrorystycznym. W przypadku wykrycia takiego powiązania – niezależnie od rangi – skutkuje to natychmiastowym zwolnieniem dyscyplinarnym.</li>
+    <li>2.2. Pracownik nie może posiadać ani używać broni palnej podczas pełnienia obowiązków służbowych. Wyjątkiem są sytuacje nadzwyczajne, wyraźnie zatwierdzone przez zarząd.</li>
+    <li>2.3. Wykonywanie usług dla znajomych, rodziny lub innych osób poza strukturą firmy bez pobrania opłaty zgodnie z obowiązującym cennikiem jest surowo zabronione.</li>
+    <li>2.4. Każdy pracownik zobowiązany jest do podporządkowania się osobie wyższej rangą, jeśli znajduje się ona w służbie w danym momencie.</li>
+    <li>2.5. Zachowanie niekulturalne, toksyczne, wulgarne lub celowo prowokujące wobec innych pracowników lub klientów jest podstawą do upomnienia lub zwolnienia dyscyplinarnego.</li>
+  </ul>
+  <hr>
+
+  <h2>§3. Obowiązki służbowe</h2>
+  <ul>
+    <li>3.1. Obowiązkiem każdego pracownika jest stawienie się na służbę w pełnym umundurowaniu oraz z użyciem pojazdu przypisanego do jego rangi.</li>
+    <li>3.2. Wszelkie nieobecności dłuższe niż 14 dni muszą zostać wcześniej zgłoszone kadrze bądź zarządowi – brak zgłoszenia skutkuje degradacją lub usunięciem z firmy.</li>
+    <li>3.3. Nadużywanie sygnałów świetlnych i dźwiękowych pojazdów firmowych w sytuacjach nieuzasadnionych będzie traktowane jako nadużycie uprawnień.</li>
+    <li>3.4. Pracownik ma obowiązek zachować poufność wszelkich informacji firmowych – zarówno wewnętrznych decyzji, jak i danych klientów czy procedur operacyjnych.</li>
+  </ul>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Wystaw Opinie - Pomoc Drogowa w Olsztynie</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Kontener opinii */
+    .opinie-container {
+      max-width: 500px;
+      margin: 50px auto;
+      background-color: #2a2a2a;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .opinie-container h2 {
+      color: #ffffff;
+      margin-bottom: 25px;
+    }
+
+    select, button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      background-color: #333;
+      color: #ffffff;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #666, #888);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+ <a href="index.html">Strona Główna</a>
+  <a href="onas.html" class="active">O nas</a>
+  <a href="cennik.html">Cennik</a>
+  <a href="podanie.html">Podanie</a>
+  <a href="regulamin.html">Regulamin</a>
+  <a href="opinie.html"class="active">Wystaw Opinie</a>
+  <a href="zarzad.html">Zarząd</a>
+  <a href="panel.html">Panel Pracownika</a>
+  </nav>
+
+  <div class="opinie-container">
+    <h2>Wystaw opinię</h2>
+    <form id="opiniaForm">
+      <select id="opiniaTyp">
+        <option value="happy">Zadowolony</option>
+        <option value="unhappy">Niezadowolony</option>
+      </select>
+      <button type="submit">Dodaj opinię</button>
+    </form>
+  </div>
+
+  <script>
+    // Inicjalizacja liczb
+    if (!localStorage.getItem('happy')) localStorage.setItem('happy', 10);
+    if (!localStorage.getItem('unhappy')) localStorage.setItem('unhappy', 2);
+
+    document.getElementById('opiniaForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const typ = document.getElementById('opiniaTyp').value;
+      let current = parseInt(localStorage.getItem(typ));
+      localStorage.setItem(typ, current + 1); // zwiększamy odpowiedni licznik
+      alert('Dziękujemy za opinię!');
+
+      // Po wystawieniu opinii od razu można wrócić na stronę główną lub odświeżyć licznik
+      // Tutaj zapisujemy i użytkownik może przejść na stronę główną, gdzie licznik zostanie zaktualizowany
+    });
+  </script>
+</body>
+</html>

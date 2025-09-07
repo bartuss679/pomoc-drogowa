@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Podanie - Pomoc Drogowa w Olsztynie</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .podanie-container {
+      max-width:700px;
+      margin:50px auto;
+      background-color:#2a2a2a;
+      padding:40px;
+      border-radius:15px;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+    .podanie-container h2 {
+      text-align:center;
+      margin-bottom:30px;
+      color:#fff;
+    }
+    .podanie-container label {
+      display:block;
+      margin-top:15px;
+      margin-bottom:5px;
+      color:#fff;
+      font-family: Arial, sans-serif;
+      font-weight:bold;
+    }
+    .podanie-container form input,
+    .podanie-container form select,
+    .podanie-container form textarea {
+      margin-bottom:15px;
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      width:100%;
+      background-color:#333;
+      color:#fff;
+      font-size:16px;
+      font-family: Arial, sans-serif;
+    }
+    .podanie-container form textarea {
+      resize: vertical;
+      min-height:80px;
+    }
+    .podanie-container form button {
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      background: linear-gradient(90deg,#444,#666);
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .podanie-container form button:hover {
+      background: linear-gradient(90deg,#666,#888);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+ <a href="index.html">Strona Główna</a>
+  <a href="onas.html">O nas</a>
+  <a href="cennik.html">Cennik</a>
+  <a href="podanie.html" class="active">Podanie</a>
+  <a href="regulamin.html">Regulamin</a>
+  <a href="opinie.html" class="active">Wystaw Opinie</a>
+  <a href="zarzad.html">Zarząd</a>
+  <a href="panel.html">Panel Pracownika</a>
+  </nav>
+
+  <div class="podanie-container">
+    <h2>Podanie do frakcji</h2>
+    <form id="podanieForm">
+      <label>Wiek</label>
+      <input type="text" name="wiek" required>
+
+      <label>Czy masz mikrofon?</label>
+      <select name="mikrofon" required>
+        <option value="">--Wybierz--</option>
+        <option value="Tak">Tak</option>
+        <option value="Nie">Nie</option>
+      </select>
+
+      <label>Jak długo możesz być aktywny/a w ciągu tygodnia?</label>
+      <input type="text" name="aktywnosc" required>
+
+      <label>Nick Discord</label>
+      <input type="text" name="discordNick" required>
+
+      <label>Discord ID</label>
+      <input type="text" name="discordID" required>
+
+      <label>Nick Roblox</label>
+      <input type="text" name="robloxNick" required>
+
+      <label>Imię i Nazwisko (IC)</label>
+      <input type="text" name="imie" required>
+
+      <label>Wiek (IC)</label>
+      <input type="text" name="wiekIC" required>
+
+      <label>Dlaczego chcesz do nas dołączyć?</label>
+      <textarea name="powod" required></textarea>
+
+      <label>Jakie masz doświadczenie w tej pracy?</label>
+      <textarea name="doswiadczenie" required></textarea>
+
+      <label>Dlaczego akurat ciebie mamy przyjąć?</label>
+      <textarea name="dlaczegoTy" required></textarea>
+
+      <label>Czy znasz regulamin naszej firmy?</label>
+      <select name="regulamin" required>
+        <option value="">--Wybierz--</option>
+        <option value="Tak">Tak</option>
+        <option value="Nie">Nie</option>
+      </select>
+
+      <label>Do jakiego oddziału chcesz dołączyć?</label>
+      <select name="oddzial" required>
+        <option value="">--Wybierz--</option>
+        <option value="Drogówka">Drogówka</option>
+        <option value="Mechanik">Mechanik</option>
+      </select>
+
+      <label>Czy jesteś na naszym serwerze Discord?</label>
+      <select name="discordSerwer" required>
+        <option value="">--Wybierz--</option>
+        <option value="Tak">Tak</option>
+        <option value="Nie">Nie</option>
+      </select>
+
+      <label>Czy posiadasz Prawo Jazdy?</label>
+      <select name="prawoJazdy" required>
+        <option value="">--Wybierz--</option>
+        <option value="Tak">Tak</option>
+        <option value="Nie">Nie</option>
+      </select>
+
+      <button type="submit">Wyślij</button>
+    </form>
+    <p id="successMsg" style="color:lime;"></p>
+  </div>
+
+  <script>
+    document.getElementById('podanieForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const form = e.target;
+      const podania = JSON.parse(localStorage.getItem('podania')) || [];
+
+      const newPodanie = {
+        wiek: form.wiek.value,
+        mikrofon: form.mikrofon.value,
+        aktywnosc: form.aktywnosc.value,
+        discordNick: form.discordNick.value,
+        discordID: form.discordID.value,
+        robloxNick: form.robloxNick.value,
+        imie: form.imie.value,
+        wiekIC: form.wiekIC.value,
+        powod: form.powod.value,
+        doswiadczenie: form.doswiadczenie.value,
+        dlaczegoTy: form.dlaczegoTy.value,
+        regulamin: form.regulamin.value,
+        oddzial: form.oddzial.value,
+        discordSerwer: form.discordSerwer.value,
+        prawoJazdy: form.prawoJazdy.value,
+        status: 'pending'
+      };
+
+      podania.push(newPodanie);
+      localStorage.setItem('podania', JSON.stringify(podania));
+      form.reset();
+      document.getElementById('successMsg').textContent = 'Podanie zostało wysłane!';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* ===== Ogólne ustawienia ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #121212; /* eleganckie ciemne tło */
+  color: #e0e0e0; /* jasnoszary tekst */
+  line-height: 1.6;
+}
+
+a {
+  color: #1e90ff; /* niebieski akcent dla linków */
+  text-decoration: none;
+}
+
+a:hover {
+  color: #63b3ed;
+}
+
+/* ===== Nawigacja ===== */
+nav {
+  background-color: #1c1c1c;
+  display: flex;
+  justify-content: center;
+  padding: 15px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+/* ===== Sekcje ===== */
+section {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px 40px;
+  background-color: #1e1e1e;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+h1, h2, h3 {
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+p, li {
+  color: #d0d0d0;
+  margin-bottom: 10px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #333;
+  margin: 20px 0;
+}
+
+/* ===== Formularze ===== */
+input[type=text], input[type=password], input[type=number], textarea, select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  background-color: #2b2b2b;
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  background-color: #3a3a3a;
+}
+
+/* ===== Przyciski ===== */
+button {
+  background: linear-gradient(90deg, #1e90ff, #63b3ed);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #63b3ed, #1e90ff);
+}
+
+button.logout {
+  background-color: #c0392b;
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+button.logout:hover {
+  background-color: #e74c3c;
+}
+
+/* ===== Karty (Podania, Logi itp.) ===== */
+.podanie-card, .log-card {
+  background-color: #2a2a2a;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  transition: 0.3s;
+}
+
+.podanie-card.completed {
+  background-color: #1a4d1a;
+}
+
+/* ===== Górne przyciski panelu ===== */
+#topButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* ===== Sekcje panelu ===== */
+.tab { display: none; }
+.tab.active { display: block; }
+
+/* ===== Logowanie ===== */
+#loginSection {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background-color: #1e1e1e;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  text-align: center;
+}
+
+#loginSection input {
+  width: 80%;
+  margin-bottom: 15px;
+}
+
+/* ===== Responsywność ===== */
+@media (max-width: 768px) {
+  nav { flex-direction: column; gap: 10px; }
+  section { padding: 20px; margin: 20px; }
+  button { width: 100%; margin-bottom: 10px; }
+}
+

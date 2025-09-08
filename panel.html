@@ -251,7 +251,10 @@ function appendLog(text){
 }
 
 /* seed kont (przechowywane w LS, ale NIGDY nie wyświetlane) */
-(function seedAccounts(){ if(!localStorage.getItem(LS.ACCOUNTS)) localStorage.setItem(LS.ACCOUNTS, JSON.stringify(DEFAULT_ACCOUNTS)); })();
+(function seedAccounts(){ 
+  localStorage.setItem(LS.ACCOUNTS, JSON.stringify(DEFAULT_ACCOUNTS)); 
+})();
+
 
 /* session helpers */
 function getSession(){ try{ return JSON.parse(localStorage.getItem(LS.SESSION)||'null'); }catch{ return null; } }
@@ -522,4 +525,5 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<'
 
 </body>
 </html>
+
 
